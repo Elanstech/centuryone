@@ -1389,3 +1389,9 @@ textarea.lp-input-error {
                     url('../images/lp-hero-800.jpg') center/cover no-repeat;
     }
 }
+
+/* Dec 3 2026 - say who the page is for right where the phone buttons are */
+.lp-owners-note { margin-top: 1.6rem; font-size: 1.35rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 992px) { .lp-owners-note { order: 7; text-align: center; margin-top: 2rem; } }
+.lp-sticky-cta { flex-wrap: wrap; }
+.lp-sticky-note { flex: 0 0 100%; margin: 0; text-align: center; font-size: 1.2rem; font-weight: 600; color: var(--primary-dark, #0b3d0b); }
