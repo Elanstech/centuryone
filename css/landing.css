@@ -13,7 +13,7 @@
     align-items: center;
     padding: 120px 0 80px;
     background: linear-gradient(135deg, rgba(3, 70, 5, 0.92) 0%, rgba(0, 0, 0, 0.85) 100%),
-                url('../services-hero.jpg') center/cover no-repeat;
+                url('../images/lp-hero-1600.jpg') center/cover no-repeat;
     overflow: hidden;
 }
 
@@ -1364,5 +1364,28 @@ textarea.lp-input-error {
     .premium-header,
     .back-to-top {
         display: none !important;
+    }
+}
+
+/* ============================================================
+   Dec 2 2026 - first screen on phones and tablets:
+   headline, then the form, then the rest (the form used to sit
+   under a paragraph, four highlights and two buttons).
+============================================================ */
+@media (max-width: 992px) {
+    .lp-hero { min-height: 0; }
+    .lp-hero-content { display: flex; flex-direction: column; gap: 0; }
+    .lp-hero-text { display: contents; }
+    .lp-trust-pill { order: 1; align-self: center; margin-bottom: 1.6rem; }
+    .lp-hero-text h1 { order: 2; margin-bottom: 2.4rem; }
+    .lp-hero-form-wrap { order: 3; width: 100%; max-width: 560px; margin: 0 auto 3.5rem; text-align: left; }
+    .lp-hero-desc { order: 4; }
+    .lp-hero-highlights { order: 5; width: 100%; }
+    .lp-hero-ctas { order: 6; }
+}
+@media (max-width: 768px) {
+    .lp-hero {
+        background: linear-gradient(135deg, rgba(3, 70, 5, 0.92) 0%, rgba(0, 0, 0, 0.85) 100%),
+                    url('../images/lp-hero-800.jpg') center/cover no-repeat;
     }
 }
