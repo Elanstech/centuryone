@@ -1,0 +1,5 @@
+# Century One Management: https://centuryonemanagement.com
+User-agent: *
+Allow: /
+
+Sitemap: https://centuryonemanagement.com/sitemap.xml
