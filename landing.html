@@ -74,7 +74,7 @@
                     <a href="https://centuryone.app.doorloop.com" target="_blank" rel="noopener" class="portal-btn tenant-portal">
                         <i class="fas fa-user"></i><span>Tenant Portal</span>
                     </a>
-                    <a href="#lp-contact" class="cta-btn">
+                    <a href="#lp-form" class="cta-btn">
                         <span>Free Consultation</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
@@ -84,7 +84,7 @@
                 <a href="https://centuryone.app.doorloop.com" target="_blank" rel="noopener" class="portal-btn tenant-portal">
                     <i class="fas fa-user"></i><span>Tenant Portal</span>
                 </a>
-                <a href="#lp-contact" class="cta-btn">
+                <a href="#lp-form" class="cta-btn">
                     <span>Free Consultation</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -128,7 +128,7 @@
                     </div>
                 </div>
                 <div class="lp-hero-ctas">
-                    <a href="#lp-contact" class="btn-primary lp-btn-large">
+                    <a href="#lp-form" class="btn-primary lp-btn-large">
                         <span>Get a Free Assessment</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
@@ -140,7 +140,7 @@
                 <p class="lp-owners-note">For property owners and landlords. We do not list apartments for rent.</p>
             </div>
             <!-- HERO FORM -->
-            <div class="lp-hero-form-wrap">
+            <div class="lp-hero-form-wrap" id="lp-form">
                 <div class="lp-form-card">
                     <div class="lp-form-header">
                         <h3>Get a Free Property Assessment</h3>
@@ -148,59 +148,12 @@
                         <p class="lp-form-for">For property owners and landlords. We do not list apartments for rent.</p>
                     </div>
                     <div class="lp-form-body">
-                        <div id="heroFormWrapper">
-                            <div class="lp-field">
-                                <label for="hero-property">Where is the property? <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-building"></i>
-                                    <input type="text" id="hero-property" name="property" autocomplete="off" placeholder="Address or neighborhood" required>
-                                </div>
-                            </div>
-                            <div class="lp-field">
-                                <label for="hero-name">Your name <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-user"></i>
-                                    <input type="text" id="hero-name" name="name" autocomplete="name" required>
-                                </div>
-                            </div>
-                            <div class="lp-field">
-                                <label for="hero-phone">Phone <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-phone-alt"></i>
-                                    <input type="tel" id="hero-phone" name="phone" autocomplete="tel" inputmode="tel" required>
-                                </div>
-                            </div>
-                            <div class="lp-field">
-                                <label for="hero-email">Email <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-envelope"></i>
-                                    <input type="email" id="hero-email" name="email" autocomplete="email" inputmode="email" required>
-                                </div>
-                            </div>
-                            <p class="lp-form-hint" id="heroFormHint" role="status"></p>
-                            <button type="button" id="heroFormBtn" class="lp-submit-btn" onclick="submitForm('hero')">
-                                <span class="lp-btn-text">Get my free assessment</span>
-                                <span class="lp-btn-loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
-                                <i class="fas fa-arrow-right lp-btn-arrow"></i>
-                            </button>
+                        <!-- Elfsight Contact Form (sends the enquiry; styled and counted by the script at the end of the page) -->
+                        <div class="lp-elf" id="lp-elf">
+                            <script src="https://elfsightcdn.com/platform.js" async></script>
+                            <div class="elfsight-app-7baa4a37-3d63-40f0-9039-a773bf996c28" data-elfsight-app-lazy></div>
                         </div>
-                        <!-- Success State -->
-                        <div id="heroFormSuccess" class="lp-form-success" style="display:none;">
-                            <div class="lp-success-icon"><i class="fas fa-check-circle"></i></div>
-                            <h4>Thank You!</h4>
-                            <p>Your consultation request has been submitted. We'll get back to you within the same business day.</p>
-                            <a href="tel:3476322320" class="lp-success-call">
-                                <i class="fas fa-phone-alt"></i> Need immediate help? Call (347) 632-2320
-                            </a>
-                        </div>
-                        <!-- Error State -->
-                        <div id="heroFormError" class="lp-form-error" style="display:none;">
-                            <div class="lp-error-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                            <p>Something went wrong. Please try again or call us directly.</p>
-                            <a href="tel:3476322320" class="lp-error-call">
-                                <i class="fas fa-phone-alt"></i> Call (347) 632-2320
-                            </a>
-                        </div>
+                        <p class="lp-elf-call">Rather talk? <a href="tel:3476322320">Call (347) 632-2320</a></p>
                     </div>
                     <div class="lp-form-footer">
                         <div class="lp-form-trust">
@@ -375,7 +328,7 @@
                         <li><i class="fas fa-check-circle"></i> Automated communication & notifications</li>
                         <li><i class="fas fa-check-circle"></i> Digital lease signing & document storage</li>
                     </ul>
-                    <a href="#lp-contact" class="btn-primary">
+                    <a href="#lp-form" class="btn-primary">
                         <span>See It In Action</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
@@ -548,60 +501,9 @@
                             <h3>Get a Free Property Assessment</h3>
                             <p>No obligation. Same-day response.</p>
                         </div>
-                        <div class="lp-form-body">
-                            <div id="bottomFormWrapper">
-                            <div class="lp-field">
-                                <label for="bottom-property">Where is the property? <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-building"></i>
-                                    <input type="text" id="bottom-property" name="property" autocomplete="off" placeholder="Address or neighborhood" required>
-                                </div>
-                            </div>
-                            <div class="lp-field">
-                                <label for="bottom-name">Your name <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-user"></i>
-                                    <input type="text" id="bottom-name" name="name" autocomplete="name" required>
-                                </div>
-                            </div>
-                            <div class="lp-field">
-                                <label for="bottom-phone">Phone <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-phone-alt"></i>
-                                    <input type="tel" id="bottom-phone" name="phone" autocomplete="tel" inputmode="tel" required>
-                                </div>
-                            </div>
-                            <div class="lp-field">
-                                <label for="bottom-email">Email <span class="lp-req">*</span></label>
-                                <div class="lp-input-wrap">
-                                    <i class="fas fa-envelope"></i>
-                                    <input type="email" id="bottom-email" name="email" autocomplete="email" inputmode="email" required>
-                                </div>
-                            </div>
-                            <p class="lp-form-hint" id="bottomFormHint" role="status"></p>
-                            <button type="button" id="bottomFormBtn" class="lp-submit-btn" onclick="submitForm('bottom')">
-                                    <span class="lp-btn-text">Get my free assessment</span>
-                                    <span class="lp-btn-loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
-                                    <i class="fas fa-arrow-right lp-btn-arrow"></i>
-                                </button>
-                            </div>
-                            <!-- Success State -->
-                            <div id="bottomFormSuccess" class="lp-form-success" style="display:none;">
-                                <div class="lp-success-icon"><i class="fas fa-check-circle"></i></div>
-                                <h4>Thank You!</h4>
-                                <p>Your consultation request has been submitted. We'll get back to you within the same business day.</p>
-                                <a href="tel:3476322320" class="lp-success-call">
-                                    <i class="fas fa-phone-alt"></i> Need immediate help? Call (347) 632-2320
-                                </a>
-                            </div>
-                            <!-- Error State -->
-                            <div id="bottomFormError" class="lp-form-error" style="display:none;">
-                                <div class="lp-error-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                                <p>Something went wrong. Please try again or call us directly.</p>
-                                <a href="tel:3476322320" class="lp-error-call">
-                                    <i class="fas fa-phone-alt"></i> Call (347) 632-2320
-                                </a>
-                            </div>
+                        <div class="lp-form-body lp-form-back">
+                            <a href="#lp-form" class="lp-submit-btn"><span>Get my free assessment</span><i class="fas fa-arrow-up"></i></a>
+                            <a href="tel:3476322320" class="lp-form-back-call"><i class="fas fa-phone-alt"></i> Call (347) 632-2320</a>
                         </div>
                         <div class="lp-form-footer">
                             <div class="lp-form-trust">
@@ -681,7 +583,7 @@
             <i class="fas fa-phone-alt"></i>
             <span>Call Now</span>
         </a>
-        <a href="#lp-contact" class="lp-sticky-form">
+        <a href="#lp-form" class="lp-sticky-form">
             <i class="fas fa-file-alt"></i>
             <span>Free Assessment</span>
         </a>
@@ -689,116 +591,71 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="./js/script.js"></script>
-    <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
     /* ============================================================
-       LANDING PAGE JS — EmailJS + FAQ + Sticky CTA
+       ELFSIGHT FORM (Dec 19 2026; the old EmailJS form had stopped sending)
+       1) dresses the widget in this site's look  2) counts a sent form once as the Google Ads lead
+       The widget may sit in a shadow root, which page CSS and ordinary observers cannot see into: work inside it.
     ============================================================ */
-    const EMAILJS_PUBLIC_KEY  = 'ojdcshnN6M1wv0BlZ';
-    const EMAILJS_SERVICE_ID  = 'service_k898hl9';
-    const EMAILJS_TEMPLATE_ID = 'template_thkiftq';
-    // Initialize EmailJS
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-    /* -------------------------------------------------------
-       PHONE FORMAT HELPER
-    ------------------------------------------------------- */
-    function formatPhone(input) {
-        let val = input.value.replace(/\D/g, '');
-        if (val.length > 10) val = val.substring(0, 10);
-        if (val.length >= 7) {
-            input.value = `(${val.substring(0,3)}) ${val.substring(3,6)}-${val.substring(6)}`;
-        } else if (val.length >= 4) {
-            input.value = `(${val.substring(0,3)}) ${val.substring(3)}`;
-        } else if (val.length > 0) {
-            input.value = `(${val}`;
-        }
-    }
-    // Attach phone formatter to both phone inputs
-    document.addEventListener('DOMContentLoaded', () => {
-        ['hero-phone', 'bottom-phone'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-                el.addEventListener('input', () => formatPhone(el));
-            }
-        });
-    });
-    /* -------------------------------------------------------
-       FORM SUBMISSION
-    ------------------------------------------------------- */
-    function submitForm(prefix) {
-        const nameEl    = document.getElementById(`${prefix}-name`);
-        const phoneEl   = document.getElementById(`${prefix}-phone`);
-        const emailEl   = document.getElementById(`${prefix}-email`);
-        const propertyEl = document.getElementById(`${prefix}-property`);
-        const hint      = document.getElementById(`${prefix}FormHint`);
-        const btn       = document.getElementById(`${prefix}FormBtn`);
-        const wrapper   = document.getElementById(`${prefix}FormWrapper`);
-        const success   = document.getElementById(`${prefix}FormSuccess`);
-        const error     = document.getElementById(`${prefix}FormError`);
-        // Reset error styles
-        [propertyEl, nameEl, phoneEl, emailEl].forEach(el => el.classList.remove('lp-input-error'));
-        hint.textContent = '';
-        // Validate
-        let isValid = true;
-        if (!propertyEl.value.trim()) {
-            propertyEl.classList.add('lp-input-error');
-            isValid = false;
-        }
-        if (!nameEl.value.trim()) {
-            nameEl.classList.add('lp-input-error');
-            isValid = false;
-        }
-        const phoneDigits = phoneEl.value.replace(/\D/g, '');
-        if (phoneDigits.length < 10) {
-            phoneEl.classList.add('lp-input-error');
-            isValid = false;
-        }
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(emailEl.value.trim())) {
-            emailEl.classList.add('lp-input-error');
-            isValid = false;
-        }
-        if (!isValid) {
-            const firstErr = wrapper.querySelector('.lp-input-error');
-            if (firstErr) {
-                hint.textContent = { property: 'Please tell us where the property is.', name: 'Please add your name.', phone: 'Please enter a 10-digit phone number.', email: 'Please enter a valid email address.' }[firstErr.name] || '';
-                firstErr.focus();
-                firstErr.closest('.lp-input-wrap').classList.add('lp-shake');
-                setTimeout(() => {
-                    firstErr.closest('.lp-input-wrap').classList.remove('lp-shake');
-                }, 500);
-            }
-            return;
-        }
-        // Show loading
-        btn.querySelector('.lp-btn-text').style.display = 'none';
-        btn.querySelector('.lp-btn-arrow').style.display = 'none';
-        btn.querySelector('.lp-btn-loading').style.display = 'inline-flex';
-        btn.disabled = true;
-        const templateParams = {
-            from_name:  nameEl.value.trim(),
-            phone:      phoneEl.value.trim(),
-            from_email: emailEl.value.trim(),
-            message:    `Property: ${propertyEl.value.trim()}`,
-            source:     'Google Ads Landing Page'
+    (() => {
+        const LEAD = 'AW-16824946147/f2mdCLnk2pccEOOb4dY-';
+        const box = document.getElementById('lp-elf');
+        if (!box) return;
+        const CSS = `
+            * { font-family: 'Montserrat', sans-serif !important; }
+            .es-widget-title-container, .es-field-layout-container:has(input[type="file"]) { display: none !important; }
+            .es-widget-background-wrapper, .es-widget-background-content { padding: 0 !important; }
+            form > div { gap: 0 !important; }
+            .es-field-layout-container { margin-bottom: 12px !important; }
+            form > div > div:has(input[name="shortText"]) { grid-template-columns: 1fr 1fr !important; column-gap: 12px !important; }
+            form > div > div:has(input[name="shortText"]) > * { grid-column: auto !important; width: auto !important; min-width: 0; }
+            .es-field-layout-label { color: #333 !important; font-size: 14px !important; font-weight: 600 !important; margin-bottom: 5px !important; }
+            .es-text-control-base-container { background: #f8f9fa !important; border: 2px solid rgba(4, 99, 7, .14) !important; border-radius: 8px !important; }
+            .es-text-control-base-container:focus-within { border-color: #046307 !important; background: #fff !important; }
+            .es-text-control-base-input, .es-text-control-base-textarea { font-size: 16px !important; }
+            textarea.es-text-control-base-textarea.es-text-control-base-textarea { min-height: 40px !important; height: 40px !important; }
+            button.es-button-base-container { width: 100% !important; background: #046307 !important; color: #fff !important; border-radius: 8px !important; min-height: 50px; justify-content: center; }
+            button.es-button-base-container:hover { background: #035206 !important; }
+            button.es-button-base-container:focus-visible { outline: 3px solid #D4AF37 !important; outline-offset: 2px; }`;
+        const SENT = /successfully sent|thank you|has been sent/i;
+        /* the widget's stock words, changed for owners (what is typed here reaches the office as "Message") */
+        const WORDS = { 'Message': 'Where is the property?', 'Message *': 'Where is the property? *', 'Your questions or comments': 'Address or neighborhood', 'Submit': 'Get my free assessment' };
+        const words = root => {
+            const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            for (let n; (n = w.nextNode());) if (n.parentNode.tagName !== 'STYLE' && WORDS[n.nodeValue.trim()]) n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), WORDS[n.nodeValue.trim()]);
         };
-        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-            .then(() => {
-                wrapper.style.display = 'none';
-                success.style.display = 'block';
-                if (typeof gtag === 'function') {
-                    gtag('event', 'conversion', {
-                        'send_to': 'AW-16824946147/f2mdCLnk2pccEOOb4dY-'
-                    });
+        let dressed = null, counted = false;
+        const look = () => {
+            const host = [...box.querySelectorAll('*')].find(e => e.shadowRoot);
+            const root = host ? host.shadowRoot : box;
+            if (root.querySelector('input') && dressed !== root) {
+                dressed = root;
+                const st = document.createElement('style');
+                st.textContent = host ? CSS : CSS.replace(/(^|\})\s*([^{}]+)\{/g, (m, a, sel) => a + sel.split(/,(?![^(]*\))/).map(x => '#lp-elf ' + x.trim()).join(', ') + ' {');
+                root.appendChild(st);
+                words(root);
+                /* a phone that fills in "(718) 555-0100" by itself would be read as +7 (Russia): put the +1 in front first */
+                root.addEventListener('input', e => {
+                    const el = e.target, d = (el.value || '').replace(/\D/g, '');
+                    if (el.name === 'phone number' && d.length === 10 && !/^\+?1/.test(el.value.trim()))
+                        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '+1' + d);
+                }, true);
+                box.classList.add('is-ready');
+                new MutationObserver(look).observe(root, { childList: true, subtree: true, characterData: true });
+            }
+            if (dressed) words(dressed);
+            if (dressed && !counted) {
+                const txt = [...dressed.children].filter(e => e.tagName !== 'STYLE').map(e => e.innerText || '').join(' ');
+                if (SENT.test(txt)) {
+                    counted = true;
+                    if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: LEAD });
                 }
-            })
-            .catch((err) => {
-                console.error('EmailJS error:', err);
-                wrapper.style.display = 'none';
-                error.style.display = 'block';
-            });
-    }
+            }
+        };
+        new MutationObserver(look).observe(box, { childList: true, subtree: true });
+        const t = setInterval(() => { look(); if (dressed) clearInterval(t); }, 300);
+        setTimeout(() => clearInterval(t), 30000);
+    })();
     /* -------------------------------------------------------
        LANDING PAGE — FAQ, STICKY CTA, SMOOTH SCROLL
     ------------------------------------------------------- */

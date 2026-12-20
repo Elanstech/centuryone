@@ -1483,3 +1483,12 @@ textarea.lp-input-error {
 }
 .lp-final-cta-grid > * { min-width: 0; }
 .lp-contact-row > div { min-width: 0; overflow-wrap: anywhere; }
+
+/* Elfsight form inside the card (Dec 19 2026). The space is held so the page does not jump while it loads. */
+.lp-elf { min-height: 440px; }
+.lp-elf.is-ready { min-height: 0; }
+.lp-elf-call { margin: 1.2rem 0 0; text-align: center; font-size: 1.45rem; color: #555; }
+.lp-elf-call a { color: var(--primary); font-weight: 700; }
+.lp-form-back { display: grid; gap: 1.4rem; }
+.lp-form-back .lp-submit-btn { text-decoration: none; margin: 0; }
+.lp-form-back-call { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 48px; border: 2px solid var(--primary); border-radius: var(--radius-md); color: var(--primary); font-size: 1.6rem; font-weight: 600; text-decoration: none; }
