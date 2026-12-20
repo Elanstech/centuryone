@@ -17,6 +17,10 @@
       gtag('config', 'AW-16824946147');
     </script>
     <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="images/lp-hero-800.jpg" media="(max-width: 768px)">
+    <link rel="preload" as="image" href="images/lp-hero-1600.jpg" media="(min-width: 769px)">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- AOS -->
@@ -25,8 +29,6 @@
     <link rel="stylesheet" href="./css/style.css">
     <!-- Landing Page Specific Styles -->
     <link rel="stylesheet" href="./css/landing.css">
-    <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <!-- Schema -->
     <script type="application/ld+json">
     {
@@ -45,8 +47,8 @@
       },
       "description": "Full-service property management in Queens & NYC. Residential, commercial & luxury properties.",
       "areaServed": [
-        {"@type": "City", "name": "New York City"},
         {"@type": "AdministrativeArea", "name": "Queens"},
+        {"@type": "AdministrativeArea", "name": "Brooklyn"},
         {"@type": "AdministrativeArea", "name": "Manhattan"}
       ]
     }
@@ -106,7 +108,7 @@
                     <span>Serving Queens, Brooklyn &amp; Manhattan</span>
                 </div>
                 <h1>Property Management Company for NYC Owners. <span class="text-accent">We Handle Everything.</span></h1>
-                <p class="lp-hero-desc">From tenant screening and rent collection to 24/7 maintenance and legal compliance — Century One Management takes care of your building in Queens, Brooklyn or Manhattan so you can enjoy hassle-free income.</p>
+                <p class="lp-hero-desc">From tenant screening and rent collection to 24/7 maintenance and legal compliance — Century One Management takes care of your building in Queens, Brooklyn or Manhattan so you do not have to.</p>
                 <div class="lp-hero-highlights">
                     <div class="lp-highlight-item">
                         <i class="fas fa-check-circle"></i>
@@ -127,7 +129,7 @@
                 </div>
                 <div class="lp-hero-ctas">
                     <a href="#lp-contact" class="btn-primary lp-btn-large">
-                        <span>Get Your Free Consultation</span>
+                        <span>Get a Free Assessment</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                     <a href="tel:3476322320" class="btn-secondary lp-btn-large">
@@ -143,40 +145,41 @@
                     <div class="lp-form-header">
                         <h3>Get a Free Property Assessment</h3>
                         <p>No obligation. Same-day response.</p>
-                        <p class="lp-owners-note" style="margin-top:8px;font-size:0.85rem;opacity:0.85;">For property owners and landlords. We do not list apartments for rent.</p>
+                        <p class="lp-form-for">For property owners and landlords. We do not list apartments for rent.</p>
                     </div>
                     <div class="lp-form-body">
                         <div id="heroFormWrapper">
                             <div class="lp-field">
-                                <label for="hero-name">Full Name <span class="lp-req">*</span></label>
+                                <label for="hero-property">Where is the property? <span class="lp-req">*</span></label>
+                                <div class="lp-input-wrap">
+                                    <i class="fas fa-building"></i>
+                                    <input type="text" id="hero-property" name="property" autocomplete="off" placeholder="Address or neighborhood" required>
+                                </div>
+                            </div>
+                            <div class="lp-field">
+                                <label for="hero-name">Your name <span class="lp-req">*</span></label>
                                 <div class="lp-input-wrap">
                                     <i class="fas fa-user"></i>
-                                    <input type="text" id="hero-name" placeholder="John Smith" required>
+                                    <input type="text" id="hero-name" name="name" autocomplete="name" required>
                                 </div>
                             </div>
                             <div class="lp-field">
-                                <label for="hero-phone">Phone Number <span class="lp-req">*</span></label>
+                                <label for="hero-phone">Phone <span class="lp-req">*</span></label>
                                 <div class="lp-input-wrap">
                                     <i class="fas fa-phone-alt"></i>
-                                    <input type="tel" id="hero-phone" placeholder="(718) 555-1234" required>
+                                    <input type="tel" id="hero-phone" name="phone" autocomplete="tel" inputmode="tel" required>
                                 </div>
                             </div>
                             <div class="lp-field">
-                                <label for="hero-email">Email Address <span class="lp-req">*</span></label>
+                                <label for="hero-email">Email <span class="lp-req">*</span></label>
                                 <div class="lp-input-wrap">
                                     <i class="fas fa-envelope"></i>
-                                    <input type="email" id="hero-email" placeholder="john@example.com" required>
+                                    <input type="email" id="hero-email" name="email" autocomplete="email" inputmode="email" required>
                                 </div>
                             </div>
-                            <div class="lp-field">
-                                <label for="hero-message">Message</label>
-                                <div class="lp-input-wrap lp-textarea-wrap">
-                                    <i class="fas fa-comment-dots"></i>
-                                    <textarea id="hero-message" rows="3" placeholder="Tell us about your property..."></textarea>
-                                </div>
-                            </div>
+                            <p class="lp-form-hint" id="heroFormHint" role="status"></p>
                             <button type="button" id="heroFormBtn" class="lp-submit-btn" onclick="submitForm('hero')">
-                                <span class="lp-btn-text">Get My Free Consultation</span>
+                                <span class="lp-btn-text">Get my free assessment</span>
                                 <span class="lp-btn-loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
                                 <i class="fas fa-arrow-right lp-btn-arrow"></i>
                             </button>
@@ -214,66 +217,45 @@
     ============================================= -->
     <section class="lp-proof-bar">
         <div class="lp-proof-container">
-            <div class="lp-proof-item" data-aos="fade-up">
+            <div class="lp-proof-item">
                 <div class="lp-proof-number">1–2 Weeks</div>
                 <div class="lp-proof-label">To Get Started</div>
             </div>
             <div class="lp-proof-divider"></div>
-            <div class="lp-proof-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="lp-proof-item">
                 <div class="lp-proof-number">Same-Day</div>
                 <div class="lp-proof-label">Response</div>
             </div>
             <div class="lp-proof-divider"></div>
-            <div class="lp-proof-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="lp-proof-item">
                 <div class="lp-proof-number">Monthly</div>
                 <div class="lp-proof-label">Owner Statements</div>
             </div>
             <div class="lp-proof-divider"></div>
-            <div class="lp-proof-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="lp-proof-item">
                 <div class="lp-proof-number">24/7</div>
                 <div class="lp-proof-label">Emergency Support</div>
             </div>
         </div>
     </section>
     <!-- =============================================
-         PAIN POINTS → SOLUTIONS
+         WHO RUNS IT + WHAT IT COSTS
     ============================================= -->
-    <section class="lp-problems" id="lp-why">
-        <div class="lp-section-container">
-            <div class="section-header" data-aos="fade-up">
-                <h2>Tired of Dealing With <span class="text-accent">Property Headaches?</span></h2>
-                <div class="accent-bar"></div>
-                <p class="section-subtitle">We solve the problems that keep property owners up at night</p>
+    <section class="lp-who">
+        <div class="lp-section-container lp-who-grid">
+            <div class="lp-who-card">
+                <img src="images/zarina-640.webp" alt="Zarina Yusupova, Founder and CEO of Century One Management" width="640" height="639" loading="lazy">
+                <div>
+                    <h2>Zarina Yusupova</h2>
+                    <p class="lp-who-role">Founder &amp; CEO</p>
+                    <p>Our office is at 96-14 Queens Blvd in Rego Park, open Monday to Friday 9 to 6 and Sunday 10 to 3.</p>
+                </div>
             </div>
-            <div class="lp-problems-grid">
-                <div class="lp-problem-card" data-aos="fade-up">
-                    <div class="lp-problem-icon pain"><i class="fas fa-user-slash"></i></div>
-                    <h3>Bad Tenants & Late Payments</h3>
-                    <p class="lp-problem-pain">Chasing rent, dealing with complaints, and worrying about property damage.</p>
-                    <div class="lp-solution-arrow"><i class="fas fa-arrow-down"></i></div>
-                    <p class="lp-problem-solution"><strong>Our solution:</strong> Rigorous tenant screening with credit, background, employment, and rental history checks. On-time rent collection through our online portal.</p>
-                </div>
-                <div class="lp-problem-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="lp-problem-icon pain"><i class="fas fa-wrench"></i></div>
-                    <h3>Maintenance Nightmares</h3>
-                    <p class="lp-problem-pain">3 AM phone calls, unreliable contractors, and surprise repair bills.</p>
-                    <div class="lp-solution-arrow"><i class="fas fa-arrow-down"></i></div>
-                    <p class="lp-problem-solution"><strong>Our solution:</strong> 24/7 maintenance coordination with our vetted, licensed contractor network. Preventative maintenance programs to avoid costly surprises.</p>
-                </div>
-                <div class="lp-problem-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="lp-problem-icon pain"><i class="fas fa-gavel"></i></div>
-                    <h3>Legal Compliance Stress</h3>
-                    <p class="lp-problem-pain">NYC housing laws change constantly. One mistake can cost thousands.</p>
-                    <div class="lp-solution-arrow"><i class="fas fa-arrow-down"></i></div>
-                    <p class="lp-problem-solution"><strong>Our solution:</strong> Deep expertise in NYC rent stabilization, tenant rights, building codes, and all applicable regulations. We keep you protected.</p>
-                </div>
-                <div class="lp-problem-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="lp-problem-icon pain"><i class="fas fa-door-open"></i></div>
-                    <h3>Vacancies Eating Your Profits</h3>
-                    <p class="lp-problem-pain">Empty units mean lost income. Marketing takes time you don't have.</p>
-                    <div class="lp-solution-arrow"><i class="fas fa-arrow-down"></i></div>
-                    <p class="lp-problem-solution"><strong>Our solution:</strong> Professional photography, multi-platform listings, and strategic marketing to fill vacancies fast with quality tenants.</p>
-                </div>
+            <div class="lp-fees" id="lp-fees">
+                <h2>What it costs</h2>
+                <p class="lp-fees-num">6–12%</p>
+                <p>of the rent collected each month, depending on the property and the services you need.</p>
+                <p>You get your exact fee up front, after a free assessment. No hidden fees.</p>
             </div>
         </div>
     </section>
@@ -282,54 +264,54 @@
     ============================================= -->
     <section class="lp-services">
         <div class="lp-section-container">
-            <div class="section-header" data-aos="fade-up">
-                <h2>Everything You Need. <span class="text-accent">One Management Company.</span></h2>
+            <div class="section-header">
+                <h2>What We <span class="text-accent">Take Off Your Hands</span></h2>
                 <div class="accent-bar"></div>
-                <p class="section-subtitle">Comprehensive property management for residential, commercial & luxury properties</p>
+                <p class="section-subtitle">For single units, multi-family homes, condos, co-ops, and commercial and mixed-use buildings</p>
             </div>
             <div class="lp-services-grid">
-                <div class="lp-service-card" data-aos="fade-up">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-user-check"></i></div>
                     <h4>Tenant Screening</h4>
-                    <p>Credit, background, income & rental history checks</p>
+                    <p>Credit, background, employment and rental history checks</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-money-check-alt"></i></div>
                     <h4>Rent Collection</h4>
-                    <p>Online payments, automated processing & enforcement</p>
+                    <p>You stop chasing rent. Tenants pay online, and we follow up when they are late</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-tools"></i></div>
                     <h4>24/7 Maintenance</h4>
-                    <p>Emergency response & preventative programs</p>
+                    <p>No more 3 AM calls. Emergencies and repairs go to our vetted, licensed contractors</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-file-contract"></i></div>
                     <h4>Lease Management</h4>
-                    <p>Drafting, renewals, compliance & enforcement</p>
+                    <p>Leases drafted, renewed and enforced</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-chart-pie"></i></div>
                     <h4>Financial Reporting</h4>
-                    <p>Monthly statements, budgets & tax prep assistance</p>
+                    <p>Monthly owner statements, and your numbers online any time in your owner portal</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-bullhorn"></i></div>
                     <h4>Property Marketing</h4>
-                    <p>Professional photos, listings & vacancy filling</p>
+                    <p>Professional photos and listings to fill empty units fast</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-search"></i></div>
                     <h4>Property Inspections</h4>
                     <p>Regular inspections to protect your investment</p>
                 </div>
-                <div class="lp-service-card" data-aos="fade-up" data-aos-delay="350">
+                <div class="lp-service-card">
                     <div class="lp-service-icon"><i class="fas fa-balance-scale"></i></div>
                     <h4>Legal Compliance</h4>
-                    <p>NYC housing law expertise & regulation updates</p>
+                    <p>Rent stabilization, building codes and tenant rights, kept up to date</p>
                 </div>
             </div>
-            <div class="lp-services-cta" data-aos="fade-up">
+            <div class="lp-services-cta">
                 <a href="services.html" class="btn-secondary lp-btn-outline">
                     <span>View All Services in Detail</span>
                     <i class="fas fa-arrow-right"></i>
@@ -342,37 +324,37 @@
     ============================================= -->
     <section class="lp-process">
         <div class="lp-section-container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2>Get Started in <span class="text-accent">4 Simple Steps</span></h2>
                 <div class="accent-bar"></div>
             </div>
             <div class="lp-steps">
-                <div class="lp-step" data-aos="fade-up">
+                <div class="lp-step">
                     <div class="lp-step-num">01</div>
                     <div class="lp-step-icon"><i class="fas fa-phone-alt"></i></div>
                     <h4>Free Consultation</h4>
                     <p>Call us or fill out the form. We'll discuss your property and goals — completely free, no obligation.</p>
                 </div>
                 <div class="lp-step-connector"></div>
-                <div class="lp-step" data-aos="fade-up" data-aos-delay="150">
+                <div class="lp-step">
                     <div class="lp-step-num">02</div>
                     <div class="lp-step-icon"><i class="fas fa-clipboard-check"></i></div>
                     <h4>Property Assessment</h4>
                     <p>We inspect your property, evaluate rental rates, and identify opportunities to increase value.</p>
                 </div>
                 <div class="lp-step-connector"></div>
-                <div class="lp-step" data-aos="fade-up" data-aos-delay="300">
+                <div class="lp-step">
                     <div class="lp-step-num">03</div>
                     <div class="lp-step-icon"><i class="fas fa-handshake"></i></div>
                     <h4>Seamless Onboarding</h4>
                     <p>We handle the transition — tenant communication, lease review, vendor setup, and portal activation.</p>
                 </div>
                 <div class="lp-step-connector"></div>
-                <div class="lp-step" data-aos="fade-up" data-aos-delay="450">
+                <div class="lp-step">
                     <div class="lp-step-num">04</div>
                     <div class="lp-step-icon"><i class="fas fa-umbrella-beach"></i></div>
                     <h4>Sit Back & Earn</h4>
-                    <p>We manage everything. You enjoy hassle-free income with full transparency through your owner portal.</p>
+                    <p>We manage everything. You see everything in your owner portal.</p>
                 </div>
             </div>
         </div>
@@ -383,7 +365,7 @@
     <section class="lp-technology">
         <div class="lp-section-container">
             <div class="lp-tech-grid">
-                <div class="lp-tech-text" data-aos="fade-right">
+                <div class="lp-tech-text">
                     <h2>Powered by <span class="text-accent">Door Loop</span> Technology</h2>
                     <p>Stay connected to your property 24/7 through our advanced management platform. Owners and tenants each get their own secure portal.</p>
                     <ul class="lp-tech-list">
@@ -398,7 +380,7 @@
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
-                <div class="lp-tech-image" data-aos="fade-left">
+                <div class="lp-tech-image">
                     <img src="doorloop.jpeg" alt="Door Loop property management platform dashboard" loading="lazy" width="2000" height="2000">
                     <div class="lp-tech-accent"></div>
                 </div>
@@ -410,12 +392,12 @@
     ============================================= -->
     <section class="lp-areas">
         <div class="lp-section-container">
-            <div class="section-header" data-aos="fade-up">
-                <h2>Serving <span class="text-accent">All of NYC</span></h2>
+            <div class="section-header">
+                <h2>Queens, Brooklyn <span class="text-accent">&amp; Manhattan</span></h2>
                 <div class="accent-bar"></div>
-                <p class="section-subtitle">Strong presence in Queens, Manhattan, and expanding across all five boroughs</p>
+                <p class="section-subtitle">Our office is in Rego Park, Queens</p>
             </div>
-            <div class="lp-areas-flex" data-aos="fade-up">
+            <div class="lp-areas-flex">
                 <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Rego Park</div>
                 <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Jamaica</div>
                 <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Hollis</div>
@@ -424,8 +406,6 @@
                 <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Astoria</div>
                 <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Manhattan</div>
                 <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Brooklyn</div>
-                <div class="lp-area-tag"><i class="fas fa-map-marker-alt"></i> Bronx</div>
-                <div class="lp-area-tag highlight"><i class="fas fa-map-marker-alt"></i> All Five Boroughs</div>
             </div>
         </div>
     </section>
@@ -434,7 +414,7 @@
     ============================================= -->
     <section class="lp-trust-strip">
         <div class="lp-section-container">
-            <div class="lp-trust-grid" data-aos="fade-up">
+            <div class="lp-trust-grid">
                 <div class="lp-trust-item">
                     <div class="lp-trust-icon"><i class="fas fa-certificate"></i></div>
                     <h4>Licensed & Insured</h4>
@@ -463,11 +443,11 @@
     ============================================= -->
     <section class="lp-faq">
         <div class="lp-section-container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2>Common <span class="text-accent">Questions</span></h2>
                 <div class="accent-bar"></div>
             </div>
-            <div class="lp-faq-container" data-aos="fade-up">
+            <div class="lp-faq-container">
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
                         <span>How much does property management cost?</span>
@@ -492,7 +472,7 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>We manage residential properties (single-family, multi-family, condos, co-ops), commercial properties (office, retail, mixed-use), and luxury properties. From a single unit to a 30+ unit building, we have experience at every scale.</p>
+                        <p>We manage residential properties (single-family, multi-family, condos, co-ops), commercial properties (office, retail, mixed-use), and luxury properties. We take on anything from a single unit to a whole building.</p>
                     </div>
                 </div>
                 <div class="faq-item">
@@ -522,9 +502,9 @@
     <section class="lp-final-cta" id="lp-contact">
         <div class="lp-section-container">
             <div class="lp-final-cta-grid">
-                <div class="lp-final-cta-text" data-aos="fade-right">
+                <div class="lp-final-cta-text">
                     <h2>Ready to Stop Worrying About Your Property?</h2>
-                    <p>Get your free consultation today — no obligation, same-day response.</p>
+                    <p>Tell us where the property is and get a free assessment. No obligation, same-day response.</p>
                     <div class="lp-final-contact-info">
                         <div class="lp-contact-row">
                             <i class="fas fa-phone-alt"></i>
@@ -562,44 +542,45 @@
                     </div>
                 </div>
                 <!-- BOTTOM FORM -->
-                <div class="lp-final-cta-form" data-aos="fade-left">
+                <div class="lp-final-cta-form">
                     <div class="lp-form-card">
                         <div class="lp-form-header">
-                            <h3>Request Your Free Consultation</h3>
-                            <p>Tell us about your property and we'll get back to you today.</p>
+                            <h3>Get a Free Property Assessment</h3>
+                            <p>No obligation. Same-day response.</p>
                         </div>
                         <div class="lp-form-body">
                             <div id="bottomFormWrapper">
-                                <div class="lp-field">
-                                    <label for="bottom-name">Full Name <span class="lp-req">*</span></label>
-                                    <div class="lp-input-wrap">
-                                        <i class="fas fa-user"></i>
-                                        <input type="text" id="bottom-name" placeholder="John Smith" required>
-                                    </div>
+                            <div class="lp-field">
+                                <label for="bottom-property">Where is the property? <span class="lp-req">*</span></label>
+                                <div class="lp-input-wrap">
+                                    <i class="fas fa-building"></i>
+                                    <input type="text" id="bottom-property" name="property" autocomplete="off" placeholder="Address or neighborhood" required>
                                 </div>
-                                <div class="lp-field">
-                                    <label for="bottom-phone">Phone Number <span class="lp-req">*</span></label>
-                                    <div class="lp-input-wrap">
-                                        <i class="fas fa-phone-alt"></i>
-                                        <input type="tel" id="bottom-phone" placeholder="(718) 555-1234" required>
-                                    </div>
+                            </div>
+                            <div class="lp-field">
+                                <label for="bottom-name">Your name <span class="lp-req">*</span></label>
+                                <div class="lp-input-wrap">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="bottom-name" name="name" autocomplete="name" required>
                                 </div>
-                                <div class="lp-field">
-                                    <label for="bottom-email">Email Address <span class="lp-req">*</span></label>
-                                    <div class="lp-input-wrap">
-                                        <i class="fas fa-envelope"></i>
-                                        <input type="email" id="bottom-email" placeholder="john@example.com" required>
-                                    </div>
+                            </div>
+                            <div class="lp-field">
+                                <label for="bottom-phone">Phone <span class="lp-req">*</span></label>
+                                <div class="lp-input-wrap">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <input type="tel" id="bottom-phone" name="phone" autocomplete="tel" inputmode="tel" required>
                                 </div>
-                                <div class="lp-field">
-                                    <label for="bottom-message">Message</label>
-                                    <div class="lp-input-wrap lp-textarea-wrap">
-                                        <i class="fas fa-comment-dots"></i>
-                                        <textarea id="bottom-message" rows="3" placeholder="Tell us about your property..."></textarea>
-                                    </div>
+                            </div>
+                            <div class="lp-field">
+                                <label for="bottom-email">Email <span class="lp-req">*</span></label>
+                                <div class="lp-input-wrap">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="bottom-email" name="email" autocomplete="email" inputmode="email" required>
                                 </div>
-                                <button type="button" id="bottomFormBtn" class="lp-submit-btn" onclick="submitForm('bottom')">
-                                    <span class="lp-btn-text">Get My Free Consultation</span>
+                            </div>
+                            <p class="lp-form-hint" id="bottomFormHint" role="status"></p>
+                            <button type="button" id="bottomFormBtn" class="lp-submit-btn" onclick="submitForm('bottom')">
+                                    <span class="lp-btn-text">Get my free assessment</span>
                                     <span class="lp-btn-loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
                                     <i class="fas fa-arrow-right lp-btn-arrow"></i>
                                 </button>
@@ -702,12 +683,14 @@
         </a>
         <a href="#lp-contact" class="lp-sticky-form">
             <i class="fas fa-file-alt"></i>
-            <span>Free Quote</span>
+            <span>Free Assessment</span>
         </a>
     </div>
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script src="./js/script.js"></script>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
     /* ============================================================
        LANDING PAGE JS — EmailJS + FAQ + Sticky CTA
@@ -747,15 +730,21 @@
         const nameEl    = document.getElementById(`${prefix}-name`);
         const phoneEl   = document.getElementById(`${prefix}-phone`);
         const emailEl   = document.getElementById(`${prefix}-email`);
-        const messageEl = document.getElementById(`${prefix}-message`);
+        const propertyEl = document.getElementById(`${prefix}-property`);
+        const hint      = document.getElementById(`${prefix}FormHint`);
         const btn       = document.getElementById(`${prefix}FormBtn`);
         const wrapper   = document.getElementById(`${prefix}FormWrapper`);
         const success   = document.getElementById(`${prefix}FormSuccess`);
         const error     = document.getElementById(`${prefix}FormError`);
         // Reset error styles
-        [nameEl, phoneEl, emailEl].forEach(el => el.classList.remove('lp-input-error'));
+        [propertyEl, nameEl, phoneEl, emailEl].forEach(el => el.classList.remove('lp-input-error'));
+        hint.textContent = '';
         // Validate
         let isValid = true;
+        if (!propertyEl.value.trim()) {
+            propertyEl.classList.add('lp-input-error');
+            isValid = false;
+        }
         if (!nameEl.value.trim()) {
             nameEl.classList.add('lp-input-error');
             isValid = false;
@@ -773,6 +762,7 @@
         if (!isValid) {
             const firstErr = wrapper.querySelector('.lp-input-error');
             if (firstErr) {
+                hint.textContent = { property: 'Please tell us where the property is.', name: 'Please add your name.', phone: 'Please enter a 10-digit phone number.', email: 'Please enter a valid email address.' }[firstErr.name] || '';
                 firstErr.focus();
                 firstErr.closest('.lp-input-wrap').classList.add('lp-shake');
                 setTimeout(() => {
@@ -790,7 +780,7 @@
             from_name:  nameEl.value.trim(),
             phone:      phoneEl.value.trim(),
             from_email: emailEl.value.trim(),
-            message:    messageEl.value.trim() || '(No message provided)',
+            message:    `Property: ${propertyEl.value.trim()}`,
             source:     'Google Ads Landing Page'
         };
         emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
@@ -842,7 +832,9 @@
         if (stickyCTA && lpHero) {
             window.addEventListener('scroll', () => {
                 const heroBottom = lpHero.offsetTop + lpHero.offsetHeight;
-                stickyCTA.classList.toggle('visible', window.pageYOffset > heroBottom - 200);
+                /* steps aside at the bottom form, so it never covers that form's own button */
+                const formTop = document.querySelector('.lp-final-cta').getBoundingClientRect().top;
+                stickyCTA.classList.toggle('visible', window.pageYOffset > heroBottom - 200 && formTop > window.innerHeight * 0.6);
             });
         }
         /* Smooth scroll for #lp- anchors */

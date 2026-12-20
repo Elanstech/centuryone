@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tenantPortalBtn.innerHTML = '<i class="fas fa-user"></i><span>Tenant Portal</span>';
 
         const ctaBtn = document.createElement('a');
-        ctaBtn.href = '#contact';
+        ctaBtn.href = document.getElementById('lp-contact') ? '#lp-contact' : '#contact';   // the ad landing page has its own form
         ctaBtn.className = 'cta-btn';
         ctaBtn.innerHTML = '<span>Get Started</span><i class="fas fa-arrow-right"></i>';
 
